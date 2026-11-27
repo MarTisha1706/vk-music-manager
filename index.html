@@ -18,7 +18,20 @@
 
     document.getElementById('test').onclick = async () => {
       try {
-        const result = await vkBridge.send('VKWebAppGetUserInfo');
+        document.getElementById('test').onclick = async () => {
+  try {
+    const result = await vkBridge.send('VKWebAppGetAuthToken', {
+      app_id: 54927129,
+      scope: 'audio'
+    });
+
+    document.getElementById('result').textContent =
+      'Ответ VK: ' + JSON.stringify(result);
+  } catch (error) {
+    document.getElementById('result').textContent =
+      'Ошибка: ' + JSON.stringify(error);
+  }
+};
         document.getElementById('result').textContent =
           'Подключение работает. Привет, ' + result.first_name + '!';
       } catch (error) {
